@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Amoris Officialis</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- Música ambiental -->
+
+<audio id="background-music" loop>
+
+    <source src="music/ambient.mp3" type="audio/mp3">
+
+</audio>
+
+
+
+<!-- Botón música -->
+
+<button id="music-btn">
+
+    🔇
+
+</button>
+
+
+
+
+
+<main id="app">
+
+
+
+<!-- =================================
+     BIENVENIDA
+================================= -->
+
+
+<section id="welcome-screen" class="screen active">
+
+
+<div class="moon"></div>
+
+
+<div class="fog"></div>
+
+
+<div class="particles"></div>
+
+
+
+<div class="castle"></div>
+
+
+
+<div class="welcome-content">
+
+
+<h1>
+
+⚠️ MINISTERIO DE MAGIA
+
+</h1>
+
+
+<h2>
+
+EXPEDIENTE CONFIDENCIAL
+
+</h2>
+
+
+<p>
+
+Este documento contiene información reservada
+y solo puede ser abierto por la persona indicada.
+
+</p>
+
+
+<p>
+
+Se ha detectado un acontecimiento mágico poco común
+que requiere una investigación especial.
+
+</p>
+
+
+<p>
+
+¿Deseas acceder al expediente?
+
+</p>
+
+
+
+<button id="enter-btn">
+
+✨ Acceder al expediente
+
+</button>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =================================
+LOGIN
+================================= -->
+
+
+<section id="login-screen" class="screen">
+
+
+<div class="minister-box">
+
+
+<h2>
+
+Ministerio de Magia
+
+</h2>
+
+
+<h3>
+
+Verificación de identidad
+
+</h3>
+
+
+
+<input 
+type="password"
+id="password"
+placeholder="Clave del expediente"
+>
+
+
+
+<button id="login-btn">
+
+Verificar identidad
+
+</button>
+
+
+
+<p id="login-message"></p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =================================
+CARGA
+================================= -->
+
+
+<section id="loading-screen" class="screen">
+
+
+<h2>
+
+Consultando archivos...
+
+</h2>
+
+
+
+<div class="loader-container">
+
+<div id="progress"></div>
+
+</div>
+
+
+<p id="loading-text">
+
+Verificando identidad...
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =================================
+PERGAMINO
+================================= -->
+
+
+<section id="scroll-screen" class="screen">
+
+
+<div class="scroll-paper">
+
+
+<h2>
+
+📜 Expediente Oficial
+
+</h2>
+
+
+<p>
+
+Expediente Nº 210726
+
+</p>
+
+
+
+<button id="open-letter">
+
+Abrir carta
+
+</button>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =================================
+CARTA
+================================= -->
+
+
+<section id="letter-screen" class="screen">
+
+
+<div class="letter">
+
+
+<h2>
+
+⚠️ MINISTERIO DE MAGIA
+
+</h2>
+
+
+
+<h3>
+
+EXPEDIENTE N.º 210726
+
+</h3>
+
+
+
+<p id="letter-text"></p>
+
+
+
+
+<button id="launch-btn">
+
+🪄 Lanzar hechizo
+
+</button>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =================================
+HECHIZO
+================================= -->
+
+
+<section id="spell-screen" class="screen">
+
+
+<div class="magic-effect"></div>
+
+
+
+<h1>
+
+✨ AMORIS OFFICIALIS ✨
+
+</h1>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =================================
+PROPUESTA
+================================= -->
+
+
+<section id="proposal-screen" class="screen">
+
+
+<div class="proposal">
+
+
+<h1>
+
+Juan David Naranjo
+
+</h1>
+
+
+
+<p>
+
+El Ministerio de Magia confirma que
+el hechizo está listo.
+
+
+</p>
+
+
+
+<p>
+
+¿Aceptas comenzar oficialmente
+esta nueva aventura?
+
+</p>
+
+
+
+
+<div class="buttons">
+
+
+<button id="yes-btn">
+
+Sí ✨
+
+</button>
+
+
+
+<button id="no-btn">
+
+No
+
+</button>
+
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- =================================
+CERTIFICADO
+================================= -->
+
+
+<section id="certificate-screen" class="screen">
+
+
+<div class="certificate">
+
+
+<h1>
+
+MINISTERIO DE MAGIA
+
+</h1>
+
+
+
+<h2>
+
+CERTIFICADO OFICIAL DE HECHIZO
+
+</h2>
+
+
+
+<p>
+
+Expediente Nº 210726
+
+</p>
+
+
+
+<h3>
+
+Juan David Naranjo
+
+</h3>
+
+
+<p>
+
+ha aceptado oficialmente:
+
+</p>
+
+
+
+<h2>
+
+✨ Amoris Officialis ✨
+
+</h2>
+
+
+
+<p>
+
+convirtiéndose oficialmente en el novio de:
+
+</p>
+
+
+
+<h3>
+
+Jhojhan Steban Sanchez
+
+</h3>
+
+
+
+<p>
+
+Fecha:
+
+21/07/2026
+
+</p>
+
+
+<div id="certificate-loader">
+
+    <div class="loader-box">
+
+        <h2>AMORIS OFFICIALIS</h2>
+
+        <p id="loader-text">
+            Preparando certificado...
+        </p>
+
+    </div>
+
+
+    <div id="final-message">
+
+        <h1>AMORIS OFFICIALIS</h1>
+
+        <p>
+            Que este sea solo el comienzo...
+        </p>
+
+        <p>
+            Por muchos momentos más,<br>
+            por muchas historias más,<br>
+            y por todo lo que aún nos queda por vivir.
+        </p>
+
+        <h3>
+            21 • 07 • 2026 💙
+        </h3>
+
+<button id="restart-btn">
+    Volver al inicio
+</button>
+
+    </div>
+
+</div>
+
+
+<button id="download-btn">
+    Descargar certificado
+</button>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

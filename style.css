@@ -1,0 +1,1528 @@
+/* =========================================
+   AMORIS OFFICIALIS
+   MÓDULO 2 - ESTILO CINEMATOGRÁFICO
+   ========================================= */
+
+
+/* RESET */
+
+* {
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+
+
+body {
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    font-family:
+    "Cinzel",
+    "Times New Roman",
+    serif;
+
+    background:#03020a;
+
+    color:#f8e7a1;
+
+}
+
+
+
+
+
+
+/* =========================================
+   SISTEMA DE PANTALLAS
+   ========================================= */
+
+
+.screen {
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+
+
+.screen.active {
+
+    display:flex;
+
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   INTRO MINISTERIO
+   ========================================= */
+
+
+#welcome-screen {
+
+
+    background:
+
+    linear-gradient(
+        rgba(0,0,0,.55),
+        rgba(0,0,0,.95)
+    ),
+
+    url("assets/castillo.jpg")
+
+    center/cover;
+
+
+    animation:
+
+    entrance 3s ease;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+
+
+@keyframes entrance {
+
+
+    from {
+
+        opacity:0;
+
+        transform:scale(1.1);
+
+    }
+
+
+    to {
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+
+}
+
+
+
+
+
+
+
+/* LUNA */
+
+
+.moon {
+
+
+    position:absolute;
+
+
+    width:220px;
+
+    height:220px;
+
+
+    right:15%;
+
+    top:80px;
+
+
+    border-radius:50%;
+
+
+    background:
+
+    radial-gradient(
+        circle,
+        #fffbd6,
+        #e7cf76 45%,
+        transparent 70%
+    );
+
+
+
+    box-shadow:
+
+    0 0 80px #fff2a0;
+
+
+
+    animation:
+
+    moonFloat 6s infinite alternate;
+
+
+}
+
+
+
+
+
+@keyframes moonFloat {
+
+
+    from {
+
+        transform:translateY(0);
+
+    }
+
+
+    to {
+
+        transform:translateY(20px);
+
+    }
+
+
+}
+
+
+
+
+
+
+
+
+/* NIEBLA */
+
+
+.fog {
+
+
+    position:absolute;
+
+
+    bottom:0;
+
+
+    width:200%;
+
+
+    height:250px;
+
+
+    background:
+
+    linear-gradient(
+
+        transparent,
+
+        rgba(220,220,240,.25)
+
+    );
+
+
+    filter:blur(30px);
+
+
+
+    animation:
+
+    fogAnimation 18s infinite alternate;
+
+
+}
+
+
+
+
+@keyframes fogAnimation {
+
+
+    from {
+
+        transform:translateX(-15%);
+
+    }
+
+
+    to {
+
+        transform:translateX(15%);
+
+    }
+
+
+}
+
+
+
+
+
+
+
+
+/* CASTILLO */
+
+
+.castle {
+
+
+    position:absolute;
+
+
+    bottom:0;
+
+
+    width:100%;
+
+
+    height:45%;
+
+
+    background:
+
+    linear-gradient(
+
+        #100b18,
+
+        #020104
+
+    );
+
+
+
+    clip-path:
+
+    polygon(
+
+    0 100%,
+
+    0 55%,
+
+    8% 55%,
+
+    8% 30%,
+
+    15% 30%,
+
+    15% 55%,
+
+    28% 55%,
+
+    28% 40%,
+
+    35% 40%,
+
+    35% 20%,
+
+    42% 20%,
+
+    42% 55%,
+
+    60% 55%,
+
+    60% 35%,
+
+    70% 35%,
+
+    70% 55%,
+
+    85% 55%,
+
+    85% 25%,
+
+    92% 25%,
+
+    92% 55%,
+
+    100% 55%,
+
+    100% 100%
+
+    );
+
+
+}
+
+
+
+
+
+
+/* =========================================
+   PARTICULAS MAGICAS
+   ========================================= */
+
+
+.particles {
+
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+
+}
+
+
+
+.particles::before {
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    width:4px;
+
+    height:4px;
+
+
+    background:#ffeaa0;
+
+
+    border-radius:50%;
+
+
+
+    box-shadow:
+
+
+    40px 80px #fff,
+
+    120px 200px #ffeaa0,
+
+    250px 100px #fff,
+
+    380px 300px #ffd76a,
+
+    500px 150px #fff,
+
+    700px 80px #ffeaa0,
+
+    900px 250px #fff,
+
+    1100px 100px #ffd76a;
+
+
+    animation:
+
+    particlesMove 10s infinite linear;
+
+
+}
+
+
+
+
+@keyframes particlesMove {
+
+
+    from {
+
+        transform:translateY(100px);
+
+        opacity:.3;
+
+    }
+
+
+    to {
+
+        transform:translateY(-150px);
+
+        opacity:1;
+
+    }
+
+
+}
+
+
+
+
+
+
+
+
+/* CONTENIDO INICIO */
+
+
+.welcome-content {
+
+
+    z-index:5;
+
+
+    animation:
+
+    fadeIn 3s;
+
+
+}
+
+
+
+
+.welcome-content h1 {
+
+
+    font-size:60px;
+
+
+    letter-spacing:10px;
+
+
+    text-shadow:
+
+
+    0 0 10px #ffe58a,
+
+    0 0 30px #b8862c;
+
+
+}
+
+
+
+.welcome-content p {
+
+
+    font-size:22px;
+
+
+    margin:25px;
+
+
+}
+
+/* =========================================
+   BOTONES MÁGICOS
+   ========================================= */
+
+
+button {
+
+
+    padding:16px 40px;
+
+
+    border-radius:40px;
+
+
+    border:2px solid #d6b55c;
+
+
+    background:
+
+
+    linear-gradient(
+
+        45deg,
+
+        #3d2608,
+
+        #b88a32
+
+    );
+
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    cursor:pointer;
+
+
+    font-family:inherit;
+
+
+
+    transition:.4s;
+
+
+
+    box-shadow:
+
+    0 0 15px rgba(255,215,100,.3);
+
+
+
+}
+
+
+
+button:hover {
+
+
+    transform:scale(1.12);
+
+
+    box-shadow:
+
+
+    0 0 35px #ffe58a;
+
+
+
+}
+
+
+
+
+
+/* =========================================
+   LOGIN MINISTERIO
+   ========================================= */
+
+
+#login-screen {
+
+
+    background:
+
+
+    radial-gradient(
+
+        circle,
+
+        #241333,
+
+        #03020a
+
+    );
+
+
+}
+
+
+
+.minister-box {
+
+
+    width:500px;
+
+
+    padding:50px;
+
+
+    background:
+
+
+    rgba(15,8,30,.9);
+
+
+
+    border:
+
+
+    2px solid #d8b45c;
+
+
+
+    border-radius:20px;
+
+
+
+    box-shadow:
+
+
+    0 0 60px black;
+
+
+
+}
+
+
+
+.minister-box h2 {
+
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+
+.minister-box input {
+
+
+    width:80%;
+
+
+    margin:25px;
+
+
+    padding:15px;
+
+
+    background:#080510;
+
+
+    color:white;
+
+
+    border:
+
+
+    1px solid #d8b45c;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   PANTALLA DE CARGA
+   ========================================= */
+
+
+#loading-screen {
+
+
+    flex-direction:column;
+
+
+    background:
+
+
+    radial-gradient(
+
+    circle,
+
+    #181025,
+
+    #03020a
+
+    );
+
+
+}
+
+
+
+.loader-container {
+
+
+    width:60%;
+
+
+    height:30px;
+
+
+    border:
+
+    2px solid #d8b45c;
+
+
+    margin:40px;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+#progress {
+
+
+    height:100%;
+
+
+    width:0%;
+
+
+    background:
+
+
+    linear-gradient(
+
+        90deg,
+
+        #8c5b12,
+
+        #ffe58a
+
+    );
+
+
+    box-shadow:
+
+    0 0 20px gold;
+
+
+
+}
+
+
+
+
+
+
+
+/* =========================================
+   PERGAMINO
+   ========================================= */
+
+
+
+#scroll-screen {
+
+
+    background:#07040f;
+
+
+}
+
+
+
+
+.scroll-paper {
+
+
+    width:650px;
+
+
+    padding:70px;
+
+
+    background:
+
+
+    linear-gradient(
+
+    #f5dfaa,
+
+    #d6b879
+
+    );
+
+
+
+    color:#3b2208;
+
+
+
+    border-radius:15px;
+
+
+
+    box-shadow:
+
+
+    0 0 80px black;
+
+
+
+    animation:
+
+    scrollOpen 2s forwards;
+
+
+
+}
+
+
+
+@keyframes scrollOpen {
+
+
+    from {
+
+
+        transform:
+
+        scaleY(0);
+
+
+        opacity:0;
+
+
+    }
+
+
+    to {
+
+
+        transform:
+
+        scaleY(1);
+
+
+        opacity:1;
+
+
+    }
+
+
+}
+
+
+
+
+
+
+
+/* =========================================
+   CARTA
+   ========================================= */
+
+
+#letter-screen {
+
+
+    background:
+
+
+    radial-gradient(
+
+    circle,
+
+    #29173d,
+
+    #03020a
+
+    );
+
+
+}
+
+
+
+.letter {
+
+
+    width:700px;
+
+
+    max-height:80vh;
+
+
+    overflow:auto;
+
+
+    padding:60px;
+
+
+    background:
+
+
+    #f4dfaa;
+
+
+
+    color:#3a2108;
+
+
+
+    border:
+
+
+    5px solid #b98b32;
+
+
+
+    box-shadow:
+
+
+    0 0 70px black;
+
+
+
+}
+
+
+
+#letter-text {
+
+
+    line-height:1.7;
+
+
+    white-space:pre-line;
+
+
+}
+
+
+
+
+
+
+
+/* =========================================
+   HECHIZO
+   ========================================= */
+
+
+#spell-screen {
+
+
+    flex-direction:column;
+
+
+    background:black;
+
+
+}
+
+
+
+
+.magic-effect {
+
+
+    width:300px;
+
+
+    height:300px;
+
+
+
+    border-radius:50%;
+
+
+
+    background:
+
+
+    radial-gradient(
+
+    circle,
+
+    white,
+
+    #ffe57c,
+
+    transparent
+
+    );
+
+
+
+    animation:
+
+
+    magicPulse 2s infinite;
+
+
+
+}
+
+
+
+@keyframes magicPulse {
+
+
+    from {
+
+
+        transform:scale(.5);
+
+        opacity:.2;
+
+
+    }
+
+
+    to {
+
+
+        transform:scale(2);
+
+        opacity:1;
+
+
+    }
+
+
+}
+
+
+
+
+
+
+
+/* =========================================
+   PROPUESTA
+   ========================================= */
+
+
+#proposal-screen {
+
+
+    background:
+
+
+    radial-gradient(
+
+    circle,
+
+    #311044,
+
+    #03020a
+
+    );
+
+
+
+}
+
+
+
+.proposal {
+
+
+    font-size:25px;
+
+
+}
+
+
+
+.buttons {
+
+
+    margin-top:40px;
+
+
+}
+
+
+
+#yes-btn {
+
+
+    animation:
+
+    heartPulse 1.8s infinite;
+
+
+}
+
+
+
+
+@keyframes heartPulse {
+
+
+    50%{
+
+
+        transform:scale(1.15);
+
+
+    }
+
+
+}
+
+
+
+
+
+#no-btn {
+
+
+    position:absolute;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   CERTIFICADO
+   ========================================= */
+
+
+
+#certificate-screen {
+
+
+    background:
+
+
+    radial-gradient(
+
+    circle,
+
+    #2c1738,
+
+    #03020a
+
+    );
+
+
+}
+
+
+
+.certificate {
+
+
+    width:650px;
+
+
+    padding:70px;
+
+
+    background:
+
+
+    #f5dfa5;
+
+
+    color:#351d08;
+
+
+
+    border:
+
+
+    12px double #b8872c;
+
+
+
+    box-shadow:
+
+
+    0 0 80px black;
+
+
+
+}
+
+
+
+.certificate h1 {
+
+
+    letter-spacing:4px;
+
+
+}
+
+
+
+.certificate h2 {
+
+
+    margin:30px;
+
+
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   EXPLOSION DE MAGIA
+   ========================================= */
+
+
+.particles-explosion span {
+
+
+    position:absolute;
+
+
+    width:8px;
+
+
+    height:8px;
+
+
+    background:#ffe58a;
+
+
+    border-radius:50%;
+
+
+
+    animation:
+
+    explode 2s forwards;
+
+
+
+}
+
+
+
+@keyframes explode {
+
+
+    from {
+
+
+        transform:
+
+        translate(0,0);
+
+
+        opacity:1;
+
+
+    }
+
+
+
+    to {
+
+
+        transform:
+
+        translate(var(--x),var(--y));
+
+
+        opacity:0;
+
+
+    }
+
+
+}
+
+
+
+
+
+
+
+@keyframes fadeIn {
+
+
+    from {
+
+        opacity:0;
+
+    }
+
+
+    to {
+
+        opacity:1;
+
+    }
+
+
+}
+/* =================================
+   CARGA CERTIFICADO OFICIAL
+================================= */
+
+#certificate-loader{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,.92);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+z-index:99999;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:1s;
+
+}
+
+
+
+#certificate-loader.active{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+
+
+.loader-box{
+
+text-align:center;
+
+color:#d4af37;
+
+font-family:Georgia,serif;
+
+}
+
+
+
+.loader-box h2{
+
+font-size:35px;
+
+letter-spacing:3px;
+
+}
+
+
+
+.loader-box p{
+
+margin-top:30px;
+
+font-size:20px;
+
+color:white;
+
+}
+#final-message{
+
+display:none;
+
+text-align:center;
+
+color:white;
+
+font-family:Georgia,serif;
+
+animation:fadeFinal 2s;
+
+}
+
+
+#final-message h1{
+
+color:#d4af37;
+
+font-size:40px;
+
+letter-spacing:4px;
+
+}
+
+
+#final-message p{
+
+font-size:22px;
+
+line-height:1.8;
+
+}
+
+
+#final-message h3{
+
+margin-top:30px;
+
+color:#d4af37;
+
+}
+
+
+
+@keyframes fadeFinal{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+#restart-btn{
+
+margin-top:40px;
+
+padding:12px 30px;
+
+background:transparent;
+
+border:1px solid #d4af37;
+
+color:#d4af37;
+
+font-size:16px;
+
+font-family:Georgia,serif;
+
+cursor:pointer;
+
+border-radius:30px;
+
+transition:.5s;
+
+}
+
+
+#restart-btn:hover{
+
+background:#d4af37;
+
+color:black;
+
+transform:scale(1.1);
+
+}
